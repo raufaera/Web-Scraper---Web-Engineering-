@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Web Scraper</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: linear-gradient(135deg, #0f172a, #0b2545);
+			--card: #0f172a;
+			--panel: #111827;
+			--accent: #8b5cf6;
+			--accent-2: #22d3ee;
+			--text: #e5e7eb;
+			--muted: #9ca3af;
+			--border: rgba(255,255,255,0.08);
+			--shadow: 0 20px 60px rgba(0,0,0,0.35);
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: 'Space Grotesk', sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px;
+		}
+
+		.shell {
+			width: min(1100px, 100%);
+			background: rgba(17, 24, 39, 0.75);
+			border: 1px solid var(--border);
+			box-shadow: var(--shadow);
+			border-radius: 20px;
+			padding: 32px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.shell::before,
+		.shell::after {
+			content: '';
+			position: absolute;
+			width: 260px;
+			height: 260px;
+			background: radial-gradient(circle, rgba(139,92,246,0.25), transparent 60%);
+			filter: blur(2px);
+			z-index: 0;
+		}
+
+		.shell::before { top: -80px; right: -60px; }
+		.shell::after { bottom: -120px; left: -90px; background: radial-gradient(circle, rgba(34,211,238,0.20), transparent 60%); }
+
+		main { position: relative; z-index: 1; }
+
+		a { color: var(--accent-2); text-decoration: none; }
+		a:hover { color: #67e8f9; }
+
+		@media (max-width: 720px) {
+			body { padding: 16px; }
+			.shell { padding: 24px; }
+		}
+	</style>
+</head>
+<body>
+	<div class="shell">
+		<main>
+			{% block content %}{% endblock %}
+		</main>
+	</div>
+</body>
+</html>
